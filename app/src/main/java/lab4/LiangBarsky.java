@@ -9,10 +9,10 @@ public class LiangBarsky {
     private final float y_min = -300, y_max = 300;
 
     final float[][] lines = {
-            // { -400, -400, 400, 400 }, // diagonal
-            { -150, -400, -150, 400 }, // vertical
+            { -400, 400, 400, -400 }, // diagonal
+            { 150, -400, 150, 400 }, // vertical
             { -400, 150, 400, 150 }, // horizontal
-            // { 100, -100, -100, 100 }, // inside the clipping window
+            { 100, 100, -100, -100 }, // inside the clipping window
     };
 
     LiangBarsky(int width, int height) {
@@ -101,7 +101,7 @@ public class LiangBarsky {
             rk[i] = (float) qk[i] / pk[i];
             if (pk[i] < 0) {
                 u1 = Math.max(u1, rk[i]);
-            } else {
+            } else if (pk[i] > 0) {
                 u2 = Math.min(u2, rk[i]);
             }
         }
