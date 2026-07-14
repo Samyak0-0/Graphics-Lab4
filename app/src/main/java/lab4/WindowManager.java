@@ -105,6 +105,7 @@ public class WindowManager {
                 break;
 
             case "qn2":
+                new LiangBarsky(width, height).main();
                 break;
 
             case "qn3":
