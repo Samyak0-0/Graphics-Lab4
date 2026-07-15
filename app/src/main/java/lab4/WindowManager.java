@@ -109,6 +109,7 @@ public class WindowManager {
                 break;
 
             case "qn3":
+                new SutherlandHodgemann(height, width).main();
                 break;
 
             default:
