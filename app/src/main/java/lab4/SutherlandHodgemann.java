@@ -2,8 +2,6 @@ package lab4;
 
 import static org.lwjgl.opengl.GL11.*;
 
-import java.util.Arrays;
-
 public class SutherlandHodgemann {
 
     private int height, width;
@@ -101,23 +99,19 @@ public class SutherlandHodgemann {
             // outside to inside
             if (p1[0] < x_min && p2[0] > x_min) {
                 float[] intersection = findVerticalIntersection(p1, m, "left");
-                output[idx] = intersection;
-                idx++;
-                output[idx] = p2;
-                idx++;
+                output[idx++] = intersection;
+                output[idx++] = p2;
                 continue;
             }
             // inside to inside
             if (p1[0] > x_min && p2[0] > x_min) {
-                output[idx] = p2;
-                idx++;
+                output[idx++] = p2;
                 continue;
             }
             // inside to outside
             if (p1[0] > x_min && p2[0] < x_min) {
                 float[] intersection = findVerticalIntersection(p1, m, "left");
-                output[idx] = intersection;
-                idx++;
+                output[idx++] = intersection;
                 continue;
             }
 
@@ -143,23 +137,19 @@ public class SutherlandHodgemann {
             // outside to inside
             if (p1[0] > x_max && p2[0] < x_max) {
                 float[] intersection = findVerticalIntersection(p1, m, "right");
-                output[idx] = intersection;
-                idx++;
-                output[idx] = p2;
-                idx++;
+                output[idx++] = intersection;
+                output[idx++] = p2;
                 continue;
             }
             // inside to inside
             if (p1[0] < x_max && p2[0] < x_max) {
-                output[idx] = p2;
-                idx++;
+                output[idx++] = p2;
                 continue;
             }
             // inside to outside
             if (p1[0] < x_max && p2[0] > x_max) {
                 float[] intersection = findVerticalIntersection(p1, m, "right");
-                output[idx] = intersection;
-                idx++;
+                output[idx++] = intersection;
                 continue;
             }
         }
@@ -182,23 +172,19 @@ public class SutherlandHodgemann {
             // outside to inside
             if (p1[1] < y_min && p2[1] > y_min) {
                 float[] intersection = findHorizontalIntersection(p1, m, "bottom");
-                output[idx] = intersection;
-                idx++;
-                output[idx] = p2;
-                idx++;
+                output[idx++] = intersection;
+                output[idx++] = p2;
                 continue;
             }
             // inside to inside
             if (p1[1] > y_min && p2[1] > y_min) {
-                output[idx] = p2;
-                idx++;
+                output[idx++] = p2;
                 continue;
             }
             // inside to outside
             if (p1[1] > y_min && p2[1] < y_min) {
                 float[] intersection = findHorizontalIntersection(p1, m, "bottom");
-                output[idx] = intersection;
-                idx++;
+                output[idx++] = intersection;
                 continue;
             }
 
@@ -227,23 +213,19 @@ public class SutherlandHodgemann {
             // outside to inside
             if (p1[1] > y_max && p2[1] < y_max) {
                 float[] intersection = findHorizontalIntersection(p1, m, "top");
-                output[idx] = intersection;
-                idx++;
-                output[idx] = p2;
-                idx++;
+                output[idx++] = intersection;
+                output[idx++] = p2;
                 continue;
             }
             // inside to inside
             if (p1[1] < y_max && p2[1] < y_max) {
-                output[idx] = p2;
-                idx++;
+                output[idx++] = p2;
                 continue;
             }
             // inside to outside
             if (p1[1] < y_max && p2[1] > y_max) {
                 float[] intersection = findHorizontalIntersection(p1, m, "top");
-                output[idx] = intersection;
-                idx++;
+                output[idx++] = intersection;
                 continue;
             }
 
@@ -253,9 +235,6 @@ public class SutherlandHodgemann {
         float[][] result = new float[idx][2];
         System.arraycopy(output, 0, result, 0, idx);
 
-        // for (float[] point : result) {
-        // System.out.println(Arrays.toString(point));
-        // }
         return result;
     }
 
