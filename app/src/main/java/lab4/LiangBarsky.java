@@ -13,6 +13,7 @@ public class LiangBarsky {
             { 150, -400, 150, 400 }, // vertical
             { -400, 150, 400, 150 }, // horizontal
             { 100, 100, -100, -100 }, // inside the clipping window
+            { 600, 400, 600, -400 }, // outside the clipping window
     };
 
     LiangBarsky(int width, int height) {
@@ -51,7 +52,7 @@ public class LiangBarsky {
     private void drawLine(float[] points) {
         glColor3f(0, 0, 0);
         glBegin(GL_LINES);
-        for (int i = 0; i < lines.length; i += 2) {
+        for (int i = 0; i < 4; i += 2) {
             glVertex2f(points[i], points[i + 1]);
         }
         glEnd();

@@ -9,6 +9,7 @@ public class CohenSutherland {
             { -150, -400, -150, 400 }, // vertical
             { -400, 150, 400, 150 }, // horizontal
             { 100, -100, -100, 100 }, // inside the clipping window
+            { 600, 400, 600, -400 }, // outside the clipping window
     };
 
     private final float x_min = -300;
